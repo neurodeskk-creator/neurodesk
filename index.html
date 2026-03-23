@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Neurodesk — Human-Centered Intelligence</title>
+<link rel="icon" href="logo.jpeg.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+    --blue: #60a5fa;
+    --blue-glow: rgba(37, 99, 235, 0.4);
+    --dark: #010409;
+}
+
+/* CURSORE DISATTIVATO GLOBALMENTE */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; cursor: none !important; }
+
+/* RIATTIVAZIONE CURSORE SULLA NAVBAR E SULLE CARD */
+nav, 
+nav *,
+.card,
+.card *,
+#pricing a, 
+#pricing button,
+.btn-demo,
+.contact-form input,
+.contact-form textarea {
+    cursor: auto !important;
+}
+
+.diffused-light {
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.2) 0%, rgba(96, 165, 250, 0) 70%);
+    position: fixed; pointer-events: none; z-index: 10001;
+    border-radius: 50%; transform: translate(-50%, -50%); mix-blend-mode: screen;
+}
+
+body { background: var(--dark); color: white; overflow-x: hidden; scroll-behavior: smooth; }
+
+/* VIDEO BACKGROUND */
+.video-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+    z-index: -2; overflow: hidden; transition: filter 0.1s ease-out;
+}
+#bg-video { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.35) saturate(1.1); }
+
+/* NAVBAR */
+nav {
+    position: fixed; width: 100%; top: 0; padding: 20px 80px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 1000; backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.brand img { height: 40px; }
+nav .links a { color: #fff; text-decoration: none; margin-left: 40px; font-weight: 600; font-size: 0.8rem; letter-spacing: 1px; transition: 0.3s; opacity: 0.7; }
+nav .links a:hover { opacity: 1; color: var(--blue); }
+
+/* HERO SECTION */
+header { height: 100vh; display: flex; align-items: center; justify-content: flex-start; padding: 0 10%; position: relative; }
+.hero-content { z-index: 10; max-width: 700px; }
+header h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 25px; letter-spacing: -2px; }
+header p { font-size: 1.25rem; color: #cbd5f5; font-weight: 300; line-height: 1.6; margin-bottom: 40px; }
+
+.btn-demo {
+    display: inline-block; padding: 22px 50px;
+    background: linear-gradient(135deg, #2563eb, #60a5fa);
+    color: white; text-decoration: none; border-radius: 100px;
+    font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+    box-shadow: 0 10px 40px rgba(37, 99, 235, 0.4); transition: 0.4s;
+}
+.btn-demo:hover { transform: translateY(-5px); box-shadow: 0 15px 60px rgba(96, 165, 250, 0.6); }
+
+.wellbeing-reveal { padding: 150px 10%; text-align: center; position: relative; z-index: 2; }
+.wellbeing-reveal h2 { font-size: 3.5rem; margin-bottom: 30px; font-weight: 900; }
+
+section { padding: 100px 10%; position: relative; z-index: 2; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+
+.card {
+    background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255,255,255,0.1);
+    padding: 60px 40px; border-radius: 40px; backdrop-filter: blur(20px);
+    transition: 0.5s cubic-bezier(0.16, 1, 0.3, 1); position: relative;
+}
+.card:hover { transform: translateY(-20px); border-color: var(--blue); background: rgba(37, 99, 235, 0.08); }
+.card i { color: var(--blue); margin-bottom: 25px; }
+
+/* PRICING LIST */
+.pricing-list { list-style: none; text-align: left; margin-bottom: 30px; color: #cbd5e1; font-size: 0.9rem; }
+.pricing-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.pricing-list li i { margin-bottom: 0; width: 16px; }
+
+/* CONTATTI */
+.contact-section {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 100px;
+    padding: 120px 10%; background: rgba(1, 4, 9, 0.6); backdrop-filter: blur(30px);
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+.contact-form { display: flex; flex-direction: column; gap: 30px; }
+.form-group { position: relative; }
+.form-group input, .form-group textarea {
+    width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding: 15px 0; color: white; font-size: 1.1rem; outline: none;
+}
+.form-group label { position: absolute; left: 0; top: 15px; color: rgba(255,255,255,0.4); text-transform: uppercase; font-size: 0.7rem; letter-spacing: 2px; pointer-events: none; transition: 0.4s; }
+.form-group input:focus ~ label, .form-group input:valid ~ label { top: -20px; color: var(--blue); font-size: 0.6rem; }
+
+.reveal { opacity: 0; transform: translateY(60px); transition: 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+.reveal.show { opacity: 1; transform: translateY(0); }
+
+footer { text-align: center; padding: 80px; opacity: 0.3; font-size: 0.7rem; letter-spacing: 4px; }
+
+@media (max-width: 1000px) {
+    nav { padding: 20px 30px; }
+    .contact-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="diffused-light"></div>
+
+<div class="video-bg" id="videoWrapper">
+    <video id="bg-video" autoplay muted loop playsinline>
+        <source src="modello360.mp4" type="video/mp4">
+    </video>
+</div>
+
+<nav>
+    <div class="brand"><img src="scrittalogo.png" alt="Neurodesk"></div>
+    <div class="links">
+        <a href="#home">HOME</a>
+        <a href="#tech">TECNOLOGIA</a>
+        <a href="#pricing">ABBONAMENTI</a>
+        <a href="#solutions">SOLUZIONI</a>
+        <a href="#contact">CONTATTI</a>
+    </div>
+</nav>
+
+<header id="home">
+    <div class="hero-content">
+        <h1 class="reveal">Il benessere della tua scrivania</h1>
+        <p class="reveal">Neurodesk trasforma la postazione di lavoro in un sistema intelligente che monitora la tua salute e ottimizza le tue performance aziendali.</p>
+        <a href="#contact" class="btn-demo reveal">Richiedi una demo aziendale</a>
+    </div>
+</header>
+
+<section class="wellbeing-reveal reveal">
+    <h2>Evoluzione Posturale</h2>
+    <p>Abbiamo rimosso ogni barriera tra te e il tuo comfort. Neurodesk non è un mobile, è un assistente biomeccanico che corregge la tua postura in tempo reale.</p>
+</section>
+
+<section id="tech">
+    <div class="grid">
+        <div class="card reveal"><i data-lucide="activity"></i><h3>Bio-Feedback</h3><p>Monitoraggio spinale costante e micro-regolazioni impercettibili.</p></div>
+        <div class="card reveal"><i data-lucide="brain"></i><h3>Neural Engine</h3><p>L'intelligenza artificiale che impara dai tuoi ritmi di lavoro.</p></div>
+        <div class="card reveal"><i data-lucide="shield"></i><h3>Certified Health</h3><p>Protezione certificata contro i disturbi muscolo-scheletrici.</p></div>
+    </div>
+</section>
+
+<section id="pricing">
+    <div style="text-align: center; margin-bottom: 60px;" class="reveal">
+        <p style="color: var(--blue); letter-spacing: 3px; font-weight: 800; margin-bottom: 10px; text-transform: uppercase;">App Ecosystem</p>
+        <h2 style="font-size: 3rem; font-weight: 900;">Piani di Benessere</h2>
+    </div>
+    <div class="grid">
+        <div class="card reveal">
+            <h3>Free</h3>
+            <p style="font-size: 2.5rem; font-weight: 900; color: var(--blue); margin: 20px 0;">€0<span style="font-size: 1rem; color: #94a3b8; font-weight: 400;">/mese</span></p>
+            <ul class="pricing-list">
+                <li><i data-lucide="check"></i>Controllo altezza base</li>
+                <li><i data-lucide="check"></i>Alert postura real-time</li>
+                <li><i data-lucide="check"></i>Algoritmo standard</li>
+            </ul>
+            <span style="color: var(--blue); font-weight: 700; font-size: 0.7rem; letter-spacing: 1px;">INCLUSO DI SERIE</span>
+        </div>
+
+        <div class="card reveal" style="border-color: var(--blue); background: rgba(37, 99, 235, 0.08);">
+            <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--blue); color: var(--dark); padding: 5px 15px; border-radius: 20px; font-size: 0.6rem; font-weight: 900;">CONSIGLIATO</div>
+            <h3>Premium</h3>
+            <p style="font-size: 2.5rem; font-weight: 900; color: var(--blue); margin: 20px 0;">€3<span style="font-size: 1rem; color: #94a3b8; font-weight: 400;">/mese</span></p>
+            <ul class="pricing-list">
+                <li><i data-lucide="zap"></i>IA Adattiva personalizzata</li>
+                <li><i data-lucide="zap"></i>Programmi relax vibrazioni</li>
+                <li><i data-lucide="zap"></i>Report salute avanzati</li>
+                <li><i data-lucide="zap"></i>Cloud Sync dati</li>
+            </ul>
+            <a href="#contact" class="btn-demo" style="padding: 15px 20px; font-size: 0.7rem; width: 100%; text-align: center;">Prova Gratis 3 Mesi</a>
+        </div>
+
+        <div class="card reveal">
+            <h3>Business</h3>
+            <p style="font-size: 2.5rem; font-weight: 900; color: var(--blue); margin: 20px 0;">€2,50<span style="font-size: 1rem; color: #94a3b8; font-weight: 400;">/utente</span></p>
+            <ul class="pricing-list">
+                <li><i data-lucide="building"></i>Dashboard HR Welfare</li>
+                <li><i data-lucide="building"></i>Gestione multi-utente</li>
+                <li><i data-lucide="building"></i>Supporto prioritario 24/7</li>
+            </ul>
+            <a href="#contact" style="color: white; font-size: 0.8rem; font-weight: 600;">Contattaci per preventivi</a>
+        </div>
+    </div>
+</section>
+
+<section id="solutions">
+    <h2 style="text-align: center; margin-bottom: 60px; font-size: 3rem;" class="reveal">Destinazione d'uso</h2>
+    <div class="grid">
+        <div class="card reveal"><h3>Corporate</h3><p>Welfare e produttività per i team moderni.</p></div>
+        <div class="card reveal"><h3>Professional</h3><p>Tecnologia d'élite per lo studio individuale.</p></div>
+        <div class="card reveal"><h3>Home Office</h3><p>Il lusso dell'ergonomia certificata a casa.</p></div>
+    </div>
+</section>
+
+<section id="contact" class="contact-section reveal">
+    <div>
+        <p style="color: var(--blue); letter-spacing: 3px; font-weight: 800; margin-bottom: 10px;">CONSULENZA</p>
+        <h2 style="font-size: 3.5rem; line-height: 1;">RICHIEDI UN PREVENTIVO.</h2>
+    </div>
+    <form class="contact-form">
+        <div class="form-group"><input type="text" required><label>Nome e Cognome / Azienda</label></div>
+        <div class="form-group"><input type="email" required><label>Email Aziendale</label></div>
+        <div class="form-group"><textarea rows="1" required></textarea><label>Modello o Numero Postazioni</label></div>
+        <button type="submit" class="btn-demo" style="border:none; cursor:pointer; width:100%;">Invia Richiesta</button>
+    </form>
+</section>
+
+<footer>© 2026 NEURODESK — SYSTEM ONLINE — ALL RIGHTS RESERVED</footer>
+
+<script>
+lucide.createIcons();
+
+const light = document.querySelector(".diffused-light");
+window.addEventListener("mousemove", (e) => {
+    light.style.left = e.clientX + "px";
+    light.style.top = e.clientY + "px";
+});
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+window.addEventListener('scroll', () => {
+    const video = document.getElementById('videoWrapper');
+    const blurValue = Math.min(window.scrollY / 100, 10);
+    video.style.filter = `blur(${blurValue}px)`;
+});
+</script>
+
+</body>
+</html>
